@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Designing Interfaces That Scroll Forever — The Longform Review</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.75 Georgia, "Times New Roman", serif; color: #1f2937; background: #fff; }
+  .nav { display: flex; align-items: center; gap: 28px; padding: 18px 48px; border-bottom: 1px solid #e5e7eb; font-family: "Segoe UI", system-ui, sans-serif; }
+  .nav .logo { font-weight: 800; font-size: 19px; color: #111827; letter-spacing: -.02em; }
+  .nav .logo span { color: #3b82f6; }
+  .nav a { color: #6b7280; text-decoration: none; font-size: 14.5px; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 680px) 300px; gap: 64px; max-width: 1180px; margin: 0 auto; padding: 48px 48px 120px; }
+  .kicker { font-family: "Segoe UI", system-ui, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #3b82f6; margin: 0 0 14px; }
+  h1 { font-family: "Segoe UI", system-ui, sans-serif; font-size: 40px; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 18px; color: #0f172a; }
+  .byline { font-family: "Segoe UI", system-ui, sans-serif; font-size: 14.5px; color: #6b7280; margin-bottom: 34px; }
+  .byline b { color: #111827; }
+  p { margin: 0 0 22px; }
+  h2 { font-family: "Segoe UI", system-ui, sans-serif; font-size: 25px; letter-spacing: -.01em; color: #0f172a; margin: 40px 0 14px; }
+  figure { margin: 30px 0; }
+  .fig { height: 230px; border-radius: 12px; background: linear-gradient(135deg, #dbeafe 0%, #93c5fd 55%, #3b82f6 100%); position: relative; overflow: hidden; }
+  .fig::after { content: ""; position: absolute; inset: 40px; border: 2px dashed rgba(255,255,255,.65); border-radius: 8px; }
+  figcaption { font-family: "Segoe UI", system-ui, sans-serif; font-size: 13.5px; color: #6b7280; margin-top: 10px; }
+  blockquote { margin: 30px 0; padding: 4px 0 4px 22px; border-left: 4px solid #3b82f6; color: #374151; font-style: italic; }
+  aside .box { border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px 22px; margin-top: 28px; font-family: "Segoe UI", system-ui, sans-serif; }
+  aside h3 { font-size: 15px; margin: 0 0 12px; color: #0f172a; }
+  aside a { display: block; font-size: 14px; color: #2563eb; text-decoration: none; padding: 7px 0; border-bottom: 1px dashed #e5e7eb; }
+  aside a:last-child { border-bottom: 0; }
+  .tag { display: inline-block; background: #eff6ff; color: #1d4ed8; border-radius: 999px; padding: 3px 12px; font-size: 12.5px; font-family: "Segoe UI", system-ui, sans-serif; font-weight: 600; margin: 0 6px 6px 0; }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo">The Longform<span> Review</span></div>
+    <a href="#">Essays</a><a href="#">Craft</a><a href="#">Archive</a><a href="#">About</a>
+  </nav>
+  <div class="wrap">
+    <main>
+      <p class="kicker">Craft · 12 min read</p>
+      <h1>Designing Interfaces That Scroll Forever</h1>
+      <p class="byline">By <b>Mara Elling</b> · March 14, 2026 · Illustrations by the author</p>
+      <p>The infinite scroll was supposed to be a sin. We spent a decade mocking it, writing hot takes about the attention economy, and building clever "read later" apps — and yet the long page won. Documentation, essays, changelogs, terms nobody reads: the web has quietly become a vertical medium.</p>
+      <p>When a page grows past a few viewport heights, ordinary design instincts start to fail. Typography that felt generous at the top feels claustrophobic at fold twelve. Anchors drift. Footnotes become archaeology. A long page is not a short page that got taller; it is a different material altogether, closer to film than to poster.</p>
+      <h2>Rhythm beats decoration</h2>
+      <p>Long pages live and die by rhythm. The reader's eye needs rest stops at predictable intervals: a pull quote every three to four paragraphs, an illustration roughly once per screen, a change in texture before fatigue sets in. None of this needs to be ornament — a well-set subheading is a rest stop.</p>
+      <figure>
+        <div class="fig"></div>
+        <figcaption>Fig. 1 — Reading position heat map across a 14,000-pixel article. Rest stops every ~900 px keep completion rates above 60 percent.</figcaption>
+      </figure>
+      <p>The mistake is treating length as a container problem. It is a pacing problem. When we redesigned our documentation hub around pacing rather than navigation, the average scroll depth doubled and search queries for "table of contents" fell by half — the ToC had been a symptom, not a cure.</p>
+      <blockquote>A page that never ends is a promise. The designer's job is to keep the promise interesting.</blockquote>
+      <p>There is also a quieter argument for the long page: it preserves context. Summaries lie by omission; the full scroll does not. Readers skim, skip and return, but the option of completeness changes how they trust what they read. In an era of extracts, the whole thing has become a premium feature.</p>
+      <p>So before you split that essay into seven linked pages, ask what the pagination buys. If the answer is "ad impressions", the reader already knows — and the back button is one tap away.</p>
+      <p><span class="tag">typography</span><span class="tag">longform</span><span class="tag">ux</span></p>
+    </main>
+    <aside>
+      <div class="box">
+        <h3>Related reads</h3>
+        <a href="#">The grammar of the fold</a>
+        <a href="#">Footnotes, considered harmful</a>
+        <a href="#">A field guide to rest stops</a>
+        <a href="#">Why documentation hates doors</a>
+      </div>
+      <div class="box">
+        <h3>In print</h3>
+        <a href="#">Issue 24 — The Vertical Issue</a>
+        <a href="#">Best of the year</a>
+      </div>
+    </aside>
+  </div>
+  <script src="../../content.js"></script>
+</body>
+</html>
