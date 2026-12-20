@@ -1,0 +1,67 @@
+{
+  "extName": {
+    "message": "ScrollPress — Full-Page PDF Capture"
+  },
+  "extDescription": {
+    "message": "Turn any web page into a razor-sharp PDF. Pick the exact width you want and ScrollPress scans all the way to the end of the page."
+  },
+  "actionTitle": {
+    "message": "Capture page as PDF (Alt+Shift+P)"
+  },
+  "hintMain": {
+    "message": "Drag the two blue handles to set the width you want. The output always runs from the top of the page to the very end. You can scroll the page while adjusting."
+  },
+  "edgeLeft": { "message": "Left edge" },
+  "edgeRight": { "message": "Right edge" },
+  "fineTune": {
+    "message": "Fine-tune: click a handle and nudge it with ← / → (Shift = 10 px)"
+  },
+  "quality": { "message": "Quality" },
+  "qAuto": { "message": "Auto (recommended)" },
+  "q2": { "message": "Good (2×)" },
+  "q3": { "message": "Great (3×)" },
+  "q4": { "message": "Maximum (4×)" },
+  "paging": { "message": "Page format" },
+  "pLong": { "message": "One long page (no cuts)" },
+  "pA4": { "message": "Slice into A4 ratio" },
+  "scrollSpeed": { "message": "Scroll speed" },
+  "sNormal": { "message": "Normal" },
+  "sSlow": { "message": "Slow (recommended)" },
+  "sVerySlow": { "message": "Very slow (heavy images)" },
+  "hideFixed": { "message": "Hide fixed headers/banners" },
+  "makePdf": { "message": "Build PDF (Enter)" },
+  "cancel": { "message": "Cancel (Esc)" },
+  "widthChip": { "message": "Width: $1px" },
+  "clickToClose": { "message": "(click to dismiss)" },
+  "pageOne": { "message": "page" },
+  "pageMany": { "message": "pages" },
+  "successToast": { "message": "✓ PDF saved — $1, $2 MB" },
+  "successDetail": {
+    "message": "Area: x=$1 to $2 ($3px wide) · Scale ×$4 (predicted ×$5) · Layout shift: left $6 / right $7px"
+  },
+  "canceledEsc": { "message": "Canceled with Esc" },
+  "failedToStart": { "message": "Could not start" },
+  "calibrationFailed": { "message": "Calibration failed" },
+  "calibFailedPrefix": { "message": "Calibration failed: " },
+  "markerNotFound": {
+    "message": "Calibration markers were not found in the capture (the image scale could not be measured)."
+  },
+  "shotFailed": { "message": "Taking a screenshot failed" },
+  "pdfFailed": { "message": "Building the PDF failed" },
+  "errorPrefix": { "message": "Error: " },
+  "scanUnavailable": { "message": "This page cannot be captured: " },
+  "scanning": { "message": "Scanning…" },
+  "prepFailed": { "message": "Preparation failed: " },
+  "debuggerDetached": { "message": "Debugger connection lost." },
+  "debuggerDetachedBar": {
+    "message": "Debugger connection lost (was the “debugging” banner closed?)"
+  },
+  "stitchFailed": { "message": "Stitching failed: " },
+  "buildingPdf": { "message": "Building PDF…" },
+  "pdfSaved": { "message": "PDF saved" },
+  "stopped": { "message": "Stopped" },
+  "noResponse": { "message": "no response" },
+  "noCalibBase": { "message": "Base calibration image is missing" },
+  "calibSizeChanged": { "message": "Image size changed during calibration" },
+  "noSession": { "message": "There is no session to finish" }
+}

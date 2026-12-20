@@ -1,0 +1,13 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build output
+dist/
+*.zip
+
+# Editors
+.idea/
+.vscode/
+*.swp

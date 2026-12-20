@@ -1,0 +1,67 @@
+{
+  "extName": {
+    "message": "اسکرول‌پرس — اسکن کامل صفحه به PDF"
+  },
+  "extDescription": {
+    "message": "اسکن کل صفحه تا انتها و خروجی PDF با کیفیت بالا، با انتخاب عرض دلخواه (درگ یا کلیک روی المان)."
+  },
+  "actionTitle": {
+    "message": "گرفتن PDF از صفحه (Alt+Shift+P)"
+  },
+  "hintMain": {
+    "message": "دو دستگیرهٔ آبی رو بکش تا عرض دلخواه مشخص بشه. خروجی همیشه از بالای صفحه تا انتها گرفته می‌شه. صفحه رو می‌تونی اسکرول کنی."
+  },
+  "edgeLeft": { "message": "لبهٔ چپ" },
+  "edgeRight": { "message": "لبهٔ راست" },
+  "fineTune": {
+    "message": "دقیق‌تر: روی دستگیره کلیک کن و با ← / → حرکتش بده (Shift = ۱۰ پیکسل)"
+  },
+  "quality": { "message": "کیفیت" },
+  "qAuto": { "message": "خودکار (پیشنهادی)" },
+  "q2": { "message": "خوب (۲×)" },
+  "q3": { "message": "عالی (۳×)" },
+  "q4": { "message": "حداکثر (۴×)" },
+  "paging": { "message": "صفحه‌بندی" },
+  "pLong": { "message": "صفحهٔ بلند (بدون برش)" },
+  "pA4": { "message": "برش با نسبت A4" },
+  "scrollSpeed": { "message": "سرعت اسکرول" },
+  "sNormal": { "message": "معمولی" },
+  "sSlow": { "message": "آهسته (پیشنهادی)" },
+  "sVerySlow": { "message": "خیلی آهسته (برای تصاویر سنگین)" },
+  "hideFixed": { "message": "مخفی‌کردن هدر/بنرهای ثابت" },
+  "makePdf": { "message": "ساخت PDF (Enter)" },
+  "cancel": { "message": "انصراف (Esc)" },
+  "widthChip": { "message": "عرض: $1px" },
+  "clickToClose": { "message": "(برای بستن کلیک کن)" },
+  "pageOne": { "message": "صفحه" },
+  "pageMany": { "message": "صفحه" },
+  "successToast": { "message": "✓ PDF ذخیره شد — $1، $2 مگابایت" },
+  "successDetail": {
+    "message": "ناحیه: x=$1 تا $2 (عرض $3px) · مقیاس ×$4 (پیش‌بینی ×$5) · جابه‌جایی چیدمان: چپ $6 / راست $7px"
+  },
+  "canceledEsc": { "message": "با Esc لغو شد" },
+  "failedToStart": { "message": "شروع نشد" },
+  "calibrationFailed": { "message": "کالیبراسیون ناموفق بود" },
+  "calibFailedPrefix": { "message": "کالیبراسیون ناموفق: " },
+  "markerNotFound": {
+    "message": "نشانگر کالیبراسیون در تصویر پیدا نشد (مقیاس تصویر قابل اندازه‌گیری نیست)."
+  },
+  "shotFailed": { "message": "گرفتن تصویر ناموفق بود" },
+  "pdfFailed": { "message": "ساخت PDF ناموفق بود" },
+  "errorPrefix": { "message": "خطا: " },
+  "scanUnavailable": { "message": "این صفحه قابل اسکن نیست: " },
+  "scanning": { "message": "در حال اسکن…" },
+  "prepFailed": { "message": "آماده‌سازی ناموفق: " },
+  "debuggerDetached": { "message": "اتصال دیباگر قطع شد." },
+  "debuggerDetachedBar": {
+    "message": "اتصال دیباگر قطع شد (نوار «دیباگ» بسته شده؟)"
+  },
+  "stitchFailed": { "message": "دوخت تصویر ناموفق: " },
+  "buildingPdf": { "message": "در حال ساخت PDF…" },
+  "pdfSaved": { "message": "PDF ذخیره شد" },
+  "stopped": { "message": "متوقف شد" },
+  "noResponse": { "message": "بدون پاسخ" },
+  "noCalibBase": { "message": "تصویر پایهٔ کالیبراسیون موجود نیست" },
+  "calibSizeChanged": { "message": "اندازهٔ تصویر در حین کالیبراسیون عوض شد" },
+  "noSession": { "message": "جلسه‌ای برای پایان‌دادن وجود ندارد" }
+}
