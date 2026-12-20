@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>طراحی رابط‌هایی که تا ابد اسکرول می‌شوند — مجلهٔ فرم بلند</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/2 "Vazirmatn", Tahoma, "Segoe UI", sans-serif; color: #1f2937; background: #fff; }
+  .nav { display: flex; align-items: center; gap: 28px; padding: 18px 48px; border-bottom: 1px solid #e5e7eb; font-family: "Vazirmatn", Tahoma, "Segoe UI", sans-serif; }
+  .nav .logo { font-weight: 800; font-size: 19px; color: #111827; }
+  .nav .logo span { color: #3b82f6; }
+  .nav a { color: #6b7280; text-decoration: none; font-size: 14.5px; }
+  .wrap { display: grid; grid-template-columns: 300px minmax(0, 680px); gap: 64px; max-width: 1180px; margin: 0 auto; padding: 48px 48px 120px; }
+  .kicker { font-size: 13px; font-weight: 700; letter-spacing: .02em; color: #3b82f6; margin: 0 0 14px; }
+  h1 { font-size: 38px; line-height: 1.4; margin: 0 0 18px; color: #0f172a; }
+  .byline { font-size: 14.5px; color: #6b7280; margin-bottom: 34px; }
+  .byline b { color: #111827; }
+  p { margin: 0 0 22px; text-align: justify; }
+  h2 { font-size: 25px; color: #0f172a; margin: 40px 0 14px; }
+  figure { margin: 30px 0; }
+  .fig { height: 230px; border-radius: 12px; background: linear-gradient(225deg, #dbeafe 0%, #93c5fd 55%, #3b82f6 100%); position: relative; overflow: hidden; }
+  .fig::after { content: ""; position: absolute; inset: 40px; border: 2px dashed rgba(255,255,255,.65); border-radius: 8px; }
+  figcaption { font-size: 13.5px; color: #6b7280; margin-top: 10px; }
+  blockquote { margin: 30px 0; padding: 4px 22px 4px 0; border-right: 4px solid #3b82f6; color: #374151; font-style: italic; }
+  aside .box { border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px 22px; margin-top: 28px; }
+  aside h3 { font-size: 15px; margin: 0 0 12px; color: #0f172a; }
+  aside a { display: block; font-size: 14px; color: #2563eb; text-decoration: none; padding: 7px 0; border-bottom: 1px dashed #e5e7eb; }
+  aside a:last-child { border-bottom: 0; }
+  .tag { display: inline-block; background: #eff6ff; color: #1d4ed8; border-radius: 999px; padding: 3px 12px; font-size: 12.5px; font-weight: 600; margin: 0 6px 6px 0; }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo">مجلهٔ <span>فرم بلند</span></div>
+    <a href="#">جستارها</a><a href="#">صنعتگری</a><a href="#">آرشیو</a><a href="#">درباره</a>
+  </nav>
+  <div class="wrap">
+    <aside>
+      <div class="box">
+        <h3>مدالک مرتبط</h3>
+        <a href="#">دستور زبانِ تاخوردگی</a>
+        <a href="#">پانوشت‌ها، به‌طور مضر</a>
+        <a href="#">راهنمای میدانی ایستگاه‌های استراحت</a>
+        <a href="#">چرا مستندات از درها متنفرند</a>
+      </div>
+      <div class="box">
+        <h3>در چاپ</h3>
+        <a href="#">شمارهٔ ۲۴ — ویژه‌نامهٔ عمودی</a>
+        <a href="#">برگزیدهٔ سال</a>
+      </div>
+    </aside>
+    <main>
+      <p class="kicker">صنعتگری · ۱۲ دقیقه مطالعه</p>
+      <h1>طراحی رابط‌هایی که تا ابد اسکرول می‌شوند</h1>
+      <p class="byline">نوشتهٔ <b>مرا الدینگ</b> · ۲۴ اسفند ۱۴۰۴ · تصویرسازی از نویسنده</p>
+      <p>قرار بود اسکرول بی‌پایان یک گناه باشد. یک دهه مسخره‌اش کردیم، دربارهٔ اقتصادِ توجه مقاله نوشتیم و اپلیکیشن‌های هوشمند «بعداً بخوان» ساختیم — و باز هم صفحهٔ بلند پیروز شد. مستندات، جستارها، گزارش تغییرات، شرایطی که هیچ‌کس نمی‌خواند: وب بی‌سروصدا به رسانه‌ای عمودی تبدیل شده است.</p>
+      <p>وقتی صفحه از چند برابرِ ارتفاع نمایشگر فراتر می‌رود، غریزه‌های طراحی معمولی از کار می‌افتند. تایپوگرافی‌ای که بالای صفحه بخشنده به نظر می‌رسید، در تاخوردگیِ دوازدهم خفقان‌آور شده است. لنگرها جابه‌جا می‌شوند. پانوشت‌ها به باستان‌شناسی می‌مانند. صفحهٔ بلند، صفحهٔ کوتاهِ قدِکشیده نیست؛ مادهٔ متفاوتی است — به فیلم نزدیک‌تر تا پوستر.</p>
+      <h2>ضرب‌آنگ از تزئین مهم‌تر است</h2>
+      <p>صفحه‌های بلند با ضرب‌آنگ زنده می‌مانند یا می‌میرند. چشم خواننده در فواصلِ قابل پیش‌بینی به ایستگاه استراحت نیاز دارد: یک نقل‌قول هر سه‌چهار پاراگراف، یک تصویر تقریباً در هر صفحه‌نما، و تغییری در بافت پیش از آنکه خستگی راه پیدا کند. هیچ‌کدام لازم نیست تزئین باشند — یک زیرعنوانِ خوش‌نشسته خودش ایستگاه است.</p>
+      <figure>
+        <div class="fig"></div>
+        <figcaption>شکل ۱ — نقشهٔ حرارتی موقعیت خواندن در مقاله‌ای ۱۴ هزار پیکسلی. ایستگاه‌های استراحت هر ۹۰۰ پیکسل، نرخ خواندنِ کامل را بالای ۶۰ درصد نگه می‌دارند.</figcaption>
+      </figure>
+      <p>خطا این است که طول را مسئلهٔ ظرف بدانیم. این یک مسئلهٔ ضرب‌آهنگ است. وقتی مرکز مستندات‌مان را حول ضرب‌آهنگ بازطراحی کردیم — نه ناوبری — عمق میانگین اسکرول دو برابر شد و جستجوهای «فهرست مطالب» به نصف رسید؛ فهرست مطالب علامتِ بیماری بود، نه درمان.</p>
+      <blockquote>صفحه‌ای که هرگز تمام نمی‌شود یک وعده است. کارِ طراح این است که وعده را جذاب نگه دارد.</blockquote>
+      <p>برای صفحهٔ بلند یک استدلال آرام‌تر هم هست: حفظ بافت. خلاصه‌ها با حذف، دروغ می‌گویند؛ اسکرول کامل نه. خواننده ورق می‌زند، می‌پرد و برمی‌گردد، اما صرفِ امکانِ کامل‌بودن، شیوهٔ اعتمادش به آنچه می‌خواند را عوض می‌کند. در عصرِ گزیده‌ها، کلِ چیز شده است یک امکانِ ویژه.</p>
+      <p>پس پیش از آنکه آن جستار را به هفت صفحهٔ پیوندی تقسیم کنید، بپرسید صفحه‌بندی چه چیزی می‌خرد. اگر جواب «نمایش تبلیغ» است، خواننده خودش می‌داند — و دکمهٔ بازگشت فقط یک ضربه فاصله دارد.</p>
+      <p><span class="tag">تایپوگرافی</span><span class="tag">فرم بلند</span><span class="tag">تجربهٔ کاربری</span></p>
+    </main>
+  </div>
+  <script src="../../content.js"></script>
+</body>
+</html>
