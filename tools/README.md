@@ -7,7 +7,7 @@ regenerated or restyled with a single command.
 
 | Script | Output |
 | --- | --- |
-| `make_assets.py` | `icons/*.png`, `docs/assets/icon256.png`, `docs/assets/banner.png`, `docs/assets/social-preview.png` (background art: `assets/banner-raw.webp`) |
+| `make_assets.py` | `icons/*.png`, `docs/assets/icon256.png`, `docs/assets/banner.png`, `docs/assets/social-preview.png` |
 | `make_demo_shots.py` | `docs/assets/demo/selection-en.jpg`, `docs/assets/demo/selection-fa.jpg` |
 
 ## Regenerating

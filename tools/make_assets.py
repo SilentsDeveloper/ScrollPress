@@ -8,7 +8,8 @@ Regenerates every hand-drawn image in this repository from source:
 
 Prerequisites: Pillow (tools/requirements.txt) and the Carlito font
 (Debian/Ubuntu: `sudo apt install fonts-crosextra-carlito`).
-The banner background illustration lives at tools/assets/banner-raw.webp.
+Every image, including the banner background illustration, is drawn by this
+script - no binary sources are needed.
 
 Run from the repository root:  python3 tools/make_assets.py
 """
@@ -20,7 +21,6 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ICONS = ROOT / "icons"
 DOCS = ROOT / "docs" / "assets"
-ART = ROOT / "tools" / "assets" / "banner-raw.webp"
 ICONS.mkdir(parents=True, exist_ok=True)
 DOCS.mkdir(parents=True, exist_ok=True)
 
@@ -127,10 +127,60 @@ def save_icons(master):
     print("icons saved: 16, 48, 128 (+256 in docs/assets)")
 
 
+def build_banner_art():
+    """1344 x 768 background illustration for the README banner: content flows
+    out of the fade into a long PDF page with A4 slice guides."""
+    W, H = 1344, 768
+    img = Image.new("RGBA", (W, H))
+
+    # --- pale blue vertical gradient background ---
+    top, bot = (238, 245, 253), (212, 229, 249)
+    for y in range(H):
+        t = y / (H - 1)
+        c = tuple(int(top[i] + (bot[i] - top[i]) * t) for i in range(3)) + (255,)
+        ImageDraw.Draw(img).line([(0, y), (W, y)], fill=c)
+
+    # soft white glow + drop shadow behind the page
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse([700, 40, 1300, 600], fill=(255, 255, 255, 36))
+    img = Image.alpha_composite(img, glow.filter(ImageFilter.GaussianBlur(50)))
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle([862, 122, 1290, 712], radius=14, fill=(20, 40, 90, 34))
+    img = Image.alpha_composite(img, sh.filter(ImageFilter.GaussianBlur(20)))
+    d = ImageDraw.Draw(img)
+
+    # ---------------- flow chevrons ----------------
+    for i, col in enumerate([(147, 197, 253), (96, 165, 250), (30, 64, 175)]):
+        x = 716 + i * 36
+        d.polygon([(x, 352), (x, 416), (x + 32, 384)], fill=col + (255,))
+
+    # ---------------- long PDF page ----------------
+    d.rounded_rectangle([862, 110, 1290, 700], radius=14, fill=(255, 255, 255, 255))
+    # folded corner
+    d.polygon([(1236, 110), (1290, 164), (1236, 164)], fill=(219, 234, 254, 255))
+    d.line([1236, 110, 1290, 164], fill=(147, 197, 253), width=3)
+    d.line([1236, 164, 1236, 110], fill=(147, 197, 253), width=3)
+    # header + subtitle bars
+    d.rounded_rectangle([894, 150, 1150, 174], radius=8, fill=(30, 64, 175, 255))
+    d.rounded_rectangle([894, 190, 1064, 206], radius=7, fill=(191, 219, 254, 255))
+    # body text bars
+    for i, w in enumerate([364, 338, 364, 296, 364, 338, 364, 252]):
+        y = 240 + i * 36
+        d.rounded_rectangle([894, y, 894 + w, y + 16], radius=8, fill=(191, 219, 254, 255))
+    # A4 slice guides (dashed) - a nod to the page-format option
+    for gy in (322, 514):
+        x = 894
+        while x < 1258:
+            d.line([x, gy, min(x + 14, 1258), gy], fill=(147, 197, 253), width=3)
+            x += 24
+
+    return img
+
+
 def build_banner(master):
     """1472 x 480 README banner: text left over soft white fade, illustration right."""
     BW, BH = 1472, 480
-    art = Image.open(ART).convert("RGBA")
+    art = build_banner_art()
     # scale art to cover BW x BH then center-crop
     scale = max(BW / art.width, BH / art.height)
     art = art.resize((int(art.width * scale), int(art.height * scale)), Image.LANCZOS)
@@ -143,10 +193,10 @@ def build_banner(master):
     od = ImageDraw.Draw(ov)
     solid_end = int(BW * 0.47)
     fade_end = int(BW * 0.72)
-    od.rectangle([0, 0, solid_end, BH], fill=(255, 255, 255, 252))
+    od.rectangle([0, 0, solid_end, BH], fill=(255, 255, 255, 255))
     for xx in range(solid_end, fade_end):
         t = (xx - solid_end) / (fade_end - solid_end)
-        a = int(252 * (1 - t) ** 1.6)
+        a = int(255 * (1 - t) ** 1.6)
         od.line([(xx, 0), (xx, BH)], fill=(255, 255, 255, a))
     canvas = Image.alpha_composite(art, ov)
 
