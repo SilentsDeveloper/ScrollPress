@@ -1,5 +1,12 @@
 name: CI
 
+# The workflow the README badge and CHANGELOG refer to:
+#   1. validates the extension code, manifest and locales
+#   2. rebuilds every brand asset from source (icons, banner, social preview)
+#   3. re-renders the README demo screenshots from the REAL overlay UI
+#   4. commits the regenerated assets so a fresh clone is loadable as-is
+#   5. packages a ready-to-load zip and publishes it as a rolling pre-release
+
 on:
   push:
     branches: [main]
@@ -26,7 +33,7 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -51,7 +58,13 @@ jobs:
         run: python3 -m pip install -r tools/requirements.txt
 
       - name: Install headless Chromium (for README demo shots)
-        run: python3 -m playwright install --with-deps chromium
+        # No --with-deps: GitHub runners already ship the browser libraries,
+        # and playwright's own apt list can conflict with very new runner images.
+        run: |
+          python3 -m playwright install chromium || {
+            echo "browser download failed - retrying once"
+            python3 -m playwright install chromium
+          }
 
       - name: Build brand assets (icons, banner, social preview)
         run: python3 tools/make_assets.py
@@ -99,29 +112,31 @@ jobs:
         run: |
           VERSION=$(python3 -c "import json; print(json.load(open('manifest.json'))['version'])")
           cat > RELEASE_NOTES.md <<'EOF'
-          ScrollPress @VERSION@ (beta) - the printing press for scrolling pages.
+          🖨️ **ScrollPress @VERSION@ (beta)** — the printing press for scrolling pages.
 
           Capture any web page as a razor-sharp PDF: pick the exact width you want, and ScrollPress scans all the way to the very end of the page.
 
-          Install (60 seconds):
-          1. Download and unzip scrollpress-v@VERSION@-beta.zip below.
-          2. Open chrome://extensions (or edge://extensions).
-          3. Turn on Developer mode (top-right).
-          4. Click Load unpacked and select the unzipped folder.
+          ## Install (60 seconds)
 
-          Works on Chrome, Edge, Brave and other Chromium browsers (116+). Bilingual (English / Farsi), zero dependencies, 100% local - no servers, no tracking.
+          1. Download and unzip **scrollpress-v@VERSION@-beta.zip** below.
+          2. Open `chrome://extensions` (or `edge://extensions`).
+          3. Turn on **Developer mode** (top-right).
+          4. Click **Load unpacked** and select the unzipped folder.
 
-          Highlights:
-          - Selectable capture width - drag the handles, nudge pixel-by-pixel with arrows
-          - Up to 4x supersampling, auto-matched to the page's native image quality
-          - Follows lazy-loaded and "infinite" pages to the real end
-          - Pixel-registered stitching - no seams, no scroll-position lies
-          - One long page, or A4 slices for printing
-          - Everything happens inside your browser
+          Works on Chrome, Edge, Brave and other Chromium browsers (116+). Bilingual (English / فارسی), zero dependencies, 100% local — no servers, no tracking.
 
-          Found something odd? Open an issue with the page URL and your settings. If the press served you well, a star helps others find it.
+          ## Highlights
 
-          SHA-256 checksum: see scrollpress-v@VERSION@-beta.zip.sha256.
+          - 🎯 Selectable capture width — drag the handles, nudge pixel-by-pixel with ←/→
+          - 🔬 Up to 4× supersampling, auto-matched to the page's native image quality
+          - 📏 Follows lazy-loaded and "infinite" pages to the real end
+          - 🧵 Pixel-registered stitching — no seams, no scroll-position lies
+          - 📄 One long page, or A4 slices for printing
+          - 🔒 Everything happens inside your browser
+
+          Found something odd? [Open an issue](https://github.com/SilentsDeveloper/ScrollPress/issues) with the page URL and your settings. If the press served you well, a ⭐ helps others find it.
+
+          SHA-256 checksum: see `scrollpress-v@VERSION@-beta.zip.sha256`.
           EOF
           sed -i "s/@VERSION@/$VERSION/g" RELEASE_NOTES.md
 
