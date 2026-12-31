@@ -1,1 +1,143 @@
+name: CI
 
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Validate, assets, demo shots & release
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system tools & fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zip fonts-crosextra-carlito
+          if ! sudo apt-get install -y fonts-vazirmatn; then
+            echo "fonts-vazirmatn not in apt - fetching Vazirmatn directly"
+            mkdir -p "$HOME/.fonts"
+            curl -sfL -o "$HOME/.fonts/Vazirmatn-Regular.ttf" \
+              https://raw.githubusercontent.com/rastikerdar/vazirmatn/master/fonts/ttf/Vazirmatn-Regular.ttf
+            curl -sfL -o "$HOME/.fonts/Vazirmatn-Bold.ttf" \
+              https://raw.githubusercontent.com/rastikerdar/vazirmatn/master/fonts/ttf/Vazirmatn-Bold.ttf
+          fi
+          fc-cache -f
+
+      - name: Install Python dependencies
+        run: python3 -m pip install -r tools/requirements.txt
+
+      - name: Install headless Chromium (for README demo shots)
+        run: python3 -m playwright install --with-deps chromium
+
+      - name: Build brand assets (icons, banner, social preview)
+        run: python3 tools/make_assets.py
+
+      - name: Validate (JS syntax, manifest, locale parity)
+        run: python3 scripts/validate.py
+
+      - name: Render README demo screenshots
+        run: python3 tools/make_demo_shots.py
+
+      - name: Commit regenerated assets
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add icons docs/assets
+          if git diff --cached --quiet; then
+            echo "assets are up to date - nothing to commit"
+          else
+            git commit -m "chore: regenerate brand assets and demo screenshots [skip ci]"
+            git pull --rebase origin main
+            git push origin main
+          fi
+
+      - name: Package extension zip
+        run: |
+          VERSION=$(python3 -c "import json; print(json.load(open('manifest.json'))['version'])")
+          ZIP="scrollpress-v${VERSION}-beta"
+          mkdir -p "dist/$ZIP"
+          cp -r manifest.json background.js content.js offscreen.html offscreen.js _locales icons LICENSE PRIVACY.md "dist/$ZIP/"
+          ( cd dist && zip -rq "../${ZIP}.zip" "$ZIP" )
+          sha256sum "${ZIP}.zip" | tee "${ZIP}.zip.sha256"
+          echo "ZIP=${ZIP}.zip" >> "$GITHUB_ENV"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: scrollpress-extension
+          path: |
+            ${{ env.ZIP }}
+            ${{ env.ZIP }}.sha256
+          if-no-files-found: error
+
+      - name: Write release notes
+        run: |
+          VERSION=$(python3 -c "import json; print(json.load(open('manifest.json'))['version'])")
+          cat > RELEASE_NOTES.md <<'EOF'
+          ScrollPress @VERSION@ (beta) - the printing press for scrolling pages.
+
+          Capture any web page as a razor-sharp PDF: pick the exact width you want, and ScrollPress scans all the way to the very end of the page.
+
+          Install (60 seconds):
+          1. Download and unzip scrollpress-v@VERSION@-beta.zip below.
+          2. Open chrome://extensions (or edge://extensions).
+          3. Turn on Developer mode (top-right).
+          4. Click Load unpacked and select the unzipped folder.
+
+          Works on Chrome, Edge, Brave and other Chromium browsers (116+). Bilingual (English / Farsi), zero dependencies, 100% local - no servers, no tracking.
+
+          Highlights:
+          - Selectable capture width - drag the handles, nudge pixel-by-pixel with arrows
+          - Up to 4x supersampling, auto-matched to the page's native image quality
+          - Follows lazy-loaded and "infinite" pages to the real end
+          - Pixel-registered stitching - no seams, no scroll-position lies
+          - One long page, or A4 slices for printing
+          - Everything happens inside your browser
+
+          Found something odd? Open an issue with the page URL and your settings. If the press served you well, a star helps others find it.
+
+          SHA-256 checksum: see scrollpress-v@VERSION@-beta.zip.sha256.
+          EOF
+          sed -i "s/@VERSION@/$VERSION/g" RELEASE_NOTES.md
+
+      - name: Publish / refresh the rolling pre-release
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(python3 -c "import json; print(json.load(open('manifest.json'))['version'])")
+          TAG="v${VERSION}-beta"
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "release $TAG exists - refreshing assets"
+            gh release upload "$TAG" "$ZIP" "$ZIP.sha256" --clobber -R "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" "$ZIP" "$ZIP.sha256" \
+              --prerelease --target main -R "$GITHUB_REPOSITORY" \
+              --title "ScrollPress v${VERSION} (beta)" \
+              --notes-file RELEASE_NOTES.md
+          fi
