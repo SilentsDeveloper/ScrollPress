@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="README.fa.md">فارسی</a>&nbsp;·&nbsp;English
+  <a href="README.fa.md">فارسی</a>&nbsp;·&nbsp;English&nbsp;·&nbsp;<a href="https://silentsdeveloper.github.io/ScrollPress/">🌐 Website</a>
 </p>
 
 <p align="center">
@@ -56,7 +56,7 @@ ScrollPress takes a different road: it **photographs the real rendered page** �
 
 **From a release (recommended)**
 
-1. Download `scrollpress-v1.0.0-beta.zip` from the [Releases](https://github.com/SilentsDeveloper/ScrollPress/releases) page and unzip it.
+1. Download [`scrollpress-v1.0.0-beta.zip`](https://github.com/SilentsDeveloper/ScrollPress/releases/download/v1.0.0-beta/scrollpress-v1.0.0-beta.zip) from the [Releases](https://github.com/SilentsDeveloper/ScrollPress/releases) page and unzip it.
 2. Open `chrome://extensions` (or `edge://extensions`).
 3. Turn on **Developer mode** (top-right).
 4. Click **Load unpacked** and select the unzipped folder.
@@ -164,6 +164,8 @@ ScrollPress is **free to use — personal or business — but not for sale**, an
 - ✅ Modify it for your own use
 - ❌ Sell, relicense or bundle it into a paid product
 - ❌ Rebrand it or publish it as your own
+
+<sub>**Keywords** — full-page screenshot · webpage to PDF · PDF capture · scroll capture · long page capture · high-resolution screenshot · print-to-PDF alternative · Chrome extension · browser extension · Chromium · Edge · Brave</sub>
 
 ## 👤 Author
 
