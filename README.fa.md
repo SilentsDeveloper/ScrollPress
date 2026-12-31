@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a>&nbsp;·&nbsp;فارسی
+  <a href="README.md">English</a>&nbsp;·&nbsp;فارسی&nbsp;·&nbsp;<a href="https://silentsdeveloper.github.io/ScrollPress/">🌐 وب‌سایت</a>
 </p>
 
 <p align="center">
@@ -58,7 +58,7 @@
 
 **از ریلیز (پیشنهادی)**
 
-1. فایل `scrollpress-v1.0.0-beta.zip` را از صفحهٔ [Releases](https://github.com/SilentsDeveloper/ScrollPress/releases) دانلود و از حالت فشرده خارج کنید.
+1. فایل [`scrollpress-v1.0.0-beta.zip`](https://github.com/SilentsDeveloper/ScrollPress/releases/download/v1.0.0-beta/scrollpress-v1.0.0-beta.zip) را از صفحهٔ [Releases](https://github.com/SilentsDeveloper/ScrollPress/releases) دانلود و از حالت فشرده خارج کنید.
 2. آدرس `chrome://extensions` (یا `edge://extensions`) را باز کنید.
 3. **Developer mode** را (بالا-راست) روشن کنید.
 4. روی **Load unpacked** بزنید و پوشهٔ خارج‌شده را انتخاب کنید.
@@ -166,6 +166,8 @@ GoFullPage یک ابزار اسکرین‌شات خوب است. اسکرول‌�
 - ✅ تغییر برای استفادهٔ شخصی خودتان
 - ❌ فروش، واگذاری یا قرار دادن داخل محصول پولی
 - ❌ تغییر برند یا انتشار به نام خودتان
+
+<sub dir="ltr">**Keywords** — اسکرین‌شات کامل صفحه · تبدیل صفحه وب به PDF · اسکرین‌شات اسکرولی · اسکرین‌شات با کیفیت بالا · افزونهٔ کروم · full page screenshot · webpage to PDF · scroll capture · high resolution screenshot · Chrome extension · browser extension</sub>
 
 ## 👤 نویسنده
 
