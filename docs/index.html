@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScrollPress — The printing press for scrolling pages</title>
+<meta name="description" content="Capture any web page as a razor-sharp PDF. Pick the exact width, scan to the very end — up to 4× resolution, 100% local. Open-source browser extension for Chrome, Edge and Brave.">
+<link rel="icon" type="image/png" href="assets/icon256.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ScrollPress">
+<meta property="og:title" content="ScrollPress — The printing press for scrolling pages">
+<meta property="og:description" content="Capture any web page as a razor-sharp PDF: pick your exact width, scan to the very end. Up to 4× resolution, 100% local.">
+<meta property="og:url" content="https://silentsdeveloper.github.io/ScrollPress/">
+<meta property="og:image" content="https://silentsdeveloper.github.io/ScrollPress/assets/social-preview.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fa_IR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ScrollPress — The printing press for scrolling pages">
+<meta name="twitter:description" content="Pick your width. Scan to the very end. Razor-sharp PDF, 100% local.">
+<meta name="twitter:image" content="https://silentsdeveloper.github.io/ScrollPress/assets/social-preview.png">
+<style>
+@import url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Variable-font-face.css");
+
+:root {
+  --blue: #3b82f6;
+  --blue-dark: #1e40af;
+  --blue-deep: #1e3a8a;
+  --navy: #0f172a;
+  --bg: #0b1220;
+  --card: rgba(255, 255, 255, .045);
+  --line: rgba(148, 163, 184, .16);
+  --text: #e2e8f0;
+  --dim: #94a3b8;
+  --radius: 16px;
+  --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+html[dir="rtl"] { --sans: "Vazirmatn", "Segoe UI", system-ui, sans-serif; }
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background:
+    radial-gradient(1100px 520px at 85% -10%, rgba(59, 130, 246, .17), transparent 60%),
+    radial-gradient(900px 500px at -10% 25%, rgba(30, 64, 175, .14), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, .05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(1200px 600px at 50% 0%, #000 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(1200px 600px at 50% 0%, #000 30%, transparent 80%);
+}
+
+#progress { position: fixed; top: 0; inset-inline-start: 0; height: 3px; width: 0%;
+  background: linear-gradient(90deg, var(--blue), #60a5fa); z-index: 99; border-radius: 0 3px 3px 0; }
+
+header {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px clamp(20px, 5vw, 56px);
+  background: rgba(11, 18, 32, .75);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+header img { width: 30px; height: 30px; border-radius: 8px; }
+.brand { font-weight: 800; font-size: 18px; letter-spacing: -.02em; color: #fff; text-decoration: none; }
+.brand span { color: var(--blue); }
+nav { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; }
+.lang {
+  border: 1px solid var(--line); background: var(--card); color: var(--dim);
+  border-radius: 999px; padding: 5px 14px; font-size: 13.5px; cursor: pointer;
+  font-family: inherit; transition: .2s;
+}
+.lang:hover { color: #fff; border-color: rgba(96, 165, 250, .5); }
+.gh {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+  background: linear-gradient(180deg, var(--blue), var(--blue-dark));
+  color: #fff; font-weight: 700; font-size: 14px;
+  padding: 7px 16px; border-radius: 999px; transition: .2s;
+  box-shadow: 0 4px 18px rgba(59, 130, 246, .35);
+}
+.gh:hover { transform: translateY(-1px); box-shadow: 0 8px 26px rgba(59, 130, 246, .45); }
+.gh svg { width: 16px; height: 16px; fill: #fff; }
+
+main { max-width: 1060px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+section { padding: clamp(56px, 9vw, 100px) 0 0; }
+
+.hero { text-align: center; padding-top: clamp(56px, 9vw, 104px); }
+.eyebrow {
+  display: inline-flex; gap: 8px; align-items: center;
+  font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: #93c5fd; border: 1px solid rgba(96, 165, 250, .35); background: rgba(59, 130, 246, .1);
+  padding: 6px 16px; border-radius: 999px; margin-bottom: 26px;
+}
+html[dir="rtl"] .eyebrow { letter-spacing: 0; }
+h1 {
+  font-size: clamp(38px, 6.4vw, 64px); line-height: 1.08; letter-spacing: -.03em;
+  font-weight: 800; color: #fff; max-width: 15ch; margin: 0 auto 20px;
+}
+h1 em { font-style: normal; background: linear-gradient(90deg, #60a5fa, #93c5fd);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { font-size: clamp(16px, 2.2vw, 19px); color: var(--dim); max-width: 62ch; margin: 0 auto 34px; }
+.cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 9px; text-decoration: none;
+  font-weight: 700; font-size: 15px; padding: 12px 24px; border-radius: 12px; transition: .2s;
+}
+.btn.primary { background: linear-gradient(180deg, var(--blue), var(--blue-dark)); color: #fff;
+  box-shadow: 0 6px 24px rgba(59, 130, 246, .4); }
+.btn.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(59, 130, 246, .5); }
+.btn.ghost { border: 1px solid var(--line); color: var(--text); background: var(--card); }
+.btn.ghost:hover { border-color: rgba(96, 165, 250, .5); transform: translateY(-2px); }
+.btn.star { background: rgba(250, 204, 21, .1); border: 1px solid rgba(250, 204, 21, .35); color: #fde68a; }
+.btn.star:hover { transform: translateY(-2px); background: rgba(250, 204, 21, .16); }
+
+.shot { margin-top: clamp(40px, 7vw, 72px); position: relative; }
+.shot .frame {
+  border-radius: 14px; overflow: hidden; border: 1px solid var(--line);
+  background: #0d1526;
+  box-shadow: 0 30px 80px rgba(2, 6, 23, .8), 0 0 0 1px rgba(96, 165, 250, .12), 0 24px 70px rgba(59, 130, 246, .12);
+  transform: perspective(1400px) rotateX(4deg);
+  transition: transform .5s;
+}
+.shot .frame:hover { transform: perspective(1400px) rotateX(0deg); }
+.shot .bar { display: flex; align-items: center; gap: 7px; padding: 11px 16px; border-bottom: 1px solid var(--line); }
+.shot .dot { width: 11px; height: 11px; border-radius: 50%; }
+.shot .url { flex: 1; text-align: start; font-size: 12.5px; color: var(--dim);
+  background: rgba(255, 255, 255, .05); border-radius: 8px; padding: 4px 14px; direction: ltr; }
+.shot img { width: 100%; display: block; }
+.caption { margin-top: 16px; font-size: 13.5px; color: var(--dim); }
+
+h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 800; letter-spacing: -.02em;
+  color: #fff; text-align: center; margin-bottom: 12px; }
+.lead { text-align: center; color: var(--dim); max-width: 60ch; margin: 0 auto 44px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 26px 24px; transition: .25s;
+}
+.card:hover { transform: translateY(-4px); border-color: rgba(96, 165, 250, .45);
+  box-shadow: 0 14px 40px rgba(2, 6, 23, .5); }
+.card .ico { font-size: 26px; margin-bottom: 12px; display: block; }
+.card h3 { font-size: 17px; color: #fff; margin-bottom: 8px; letter-spacing: -.01em; }
+.card p { font-size: 14.5px; color: var(--dim); }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; counter-reset: step; }
+.step { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; position: relative; }
+.step .n {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 10px; margin-bottom: 14px;
+  background: linear-gradient(180deg, var(--blue), var(--blue-dark));
+  color: #fff; font-weight: 800; font-size: 16px;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, .4);
+}
+.step h3 { font-size: 16px; color: #fff; margin-bottom: 6px; }
+.step p { font-size: 14px; color: var(--dim); }
+kbd {
+  font-family: ui-monospace, Consolas, monospace; font-size: 12px; direction: ltr; unicode-bidi: embed;
+  background: rgba(255, 255, 255, .08); border: 1px solid var(--line); border-bottom-width: 2px;
+  border-radius: 6px; padding: 1px 7px; color: #bfdbfe;
+}
+
+.tablewrap { border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; background: var(--card); }
+table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 14.5px; }
+th, td { padding: 13px 18px; text-align: start; border-bottom: 1px solid var(--line); }
+thead th { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); font-weight: 700; }
+html[dir="rtl"] thead th { letter-spacing: 0; }
+tbody tr:last-child td { border-bottom: 0; }
+td.yes { color: #4ade80; font-weight: 700; }
+td.no { color: #f87171; }
+td.mid { color: #fbbf24; }
+tr.me { background: rgba(59, 130, 246, .08); }
+tr.me td:first-child { font-weight: 700; color: #fff; }
+col.hl { background: rgba(59, 130, 246, .07); }
+
+.band {
+  border-radius: var(--radius); border: 1px solid rgba(96, 165, 250, .3);
+  background: linear-gradient(135deg, rgba(30, 64, 175, .25), rgba(59, 130, 246, .08));
+  padding: clamp(26px, 4vw, 42px); display: flex; gap: 22px; align-items: flex-start;
+}
+.band .ico { font-size: 34px; }
+.band h3 { color: #fff; font-size: 19px; margin-bottom: 8px; letter-spacing: -.01em; }
+.band p { color: #cbd5e1; font-size: 15px; max-width: 75ch; }
+.band a { color: #93c5fd; }
+
+details {
+  border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+  padding: 16px 20px; margin-bottom: 10px;
+}
+details[open] { border-color: rgba(96, 165, 250, .4); }
+summary { cursor: pointer; font-weight: 700; color: #fff; font-size: 15.5px; }
+details p { margin-top: 10px; color: var(--dim); font-size: 14.5px; }
+
+.chips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.chip { border: 1px dashed rgba(96, 165, 250, .4); color: #93c5fd; border-radius: 999px;
+  padding: 7px 18px; font-size: 14px; background: rgba(59, 130, 246, .06); }
+
+footer { margin-top: clamp(60px, 10vw, 110px); border-top: 1px solid var(--line);
+  padding: 36px 0 46px; text-align: center; color: var(--dim); font-size: 14px; }
+footer .links { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+footer a { color: #93c5fd; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s, transform .6s; }
+.reveal.on { opacity: 1; transform: none; }
+
+@media (max-width: 560px) {
+  nav .gh span { display: none; }
+  .cta .btn { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header>
+  <a class="brand" href="#top"><img src="assets/icon256.png" alt="" onerror="this.remove()">Scroll<span>Press</span></a>
+  <nav>
+    <button class="lang" id="langBtn" type="button">فارسی</button>
+    <a class="gh" href="https://github.com/SilentsDeveloper/ScrollPress" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      <span data-i18n="nav_gh">Star on GitHub</span>
+    </a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="eyebrow">✦ <span data-i18n="eyebrow">Open source · Chrome · Edge · Brave</span></div>
+    <h1 data-i18n-html="h1">The printing press for <em>scrolling pages</em>.</h1>
+    <p class="sub" data-i18n="sub">Turn any web page into a razor-sharp PDF. Pick the exact width you want, and ScrollPress scans all the way to the very end — at up to 4× your screen's resolution, 100% locally.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/SilentsDeveloper/ScrollPress/releases/latest" target="_blank" rel="noopener">⬇ <span data-i18n="dl">Download v1.0.0-beta</span></a>
+      <a class="btn star" href="https://github.com/SilentsDeveloper/ScrollPress/stargazers" target="_blank" rel="noopener">★ <span data-i18n="star">Star the project</span></a>
+      <a class="btn ghost" href="#how" data-i18n="howbtn">See how it works</a>
+    </div>
+    <div class="shot reveal">
+      <div class="frame">
+        <div class="bar">
+          <span class="dot" style="background:#f87171"></span>
+          <span class="dot" style="background:#fbbf24"></span>
+          <span class="dot" style="background:#4ade80"></span>
+          <span class="url" id="shotUrl">longform.review/craft/infinite-interfaces</span>
+        </div>
+        <img id="heroShot" src="assets/demo/selection-en.jpg" alt="ScrollPress selection overlay — drag the blue handles to choose your capture width" onerror="this.closest('.shot').style.display='none'">
+      </div>
+      <p class="caption" data-i18n="caption">The real selection overlay: ScrollPress guessed the article column and glued the handles to it. Drag them — or nudge pixel-by-pixel with ←/→.</p>
+    </div>
+  </section>
+
+  <section id="why">
+    <h2 data-i18n="why_h">Why ScrollPress?</h2>
+    <p class="lead" data-i18n="why_p">“Save as PDF” re-flows the page and breaks everything. Screenshot tools stop at screen resolution. ScrollPress photographs the real rendered page instead — and lets you choose the exact slice.</p>
+    <div class="cards">
+      <div class="card reveal"><span class="ico">🎯</span><h3 data-i18n="f1t">Pick your width</h3><p data-i18n="f1p">Drag two handles and capture just the article — no sidebars, no ad columns. The selection glues itself to the page content and survives layout shifts.</p></div>
+      <div class="card reveal"><span class="ico">🔬</span><h3 data-i18n="f2t">True high fidelity</h3><p data-i18n="f2p">Capture scale is auto-matched to the page's native image resolution — up to 4×. Photos come out as sharp as the server sent them.</p></div>
+      <div class="card reveal"><span class="ico">📏</span><h3 data-i18n="f3t">To the very end</h3><p data-i18n="f3p">Lazy-loaded and “infinite” pages are re-measured live while scanning, so newly loaded content is never cut off.</p></div>
+      <div class="card reveal"><span class="ico">🧵</span><h3 data-i18n="f4t">Seamless stitching</h3><p data-i18n="f4p">Slices are aligned by pixel registration — the same trick phone “scroll-shot” features use — not by trusting scroll positions.</p></div>
+      <div class="card reveal"><span class="ico">📄</span><h3 data-i18n="f5t">One long page, or A4</h3><p data-i18n="f5p">Your choice: a single very tall PDF page for reading later, or A4-ratio slices for printing and archiving.</p></div>
+      <div class="card reveal"><span class="ico">🔒</span><h3 data-i18n="f6t">100% local</h3><p data-i18n="f6p">No servers, no accounts, no analytics. Everything happens inside your browser and lands in your Downloads folder.</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2 data-i18n="how_h">Four steps to a perfect PDF</h2>
+    <p class="lead" data-i18n="how_p">No options maze, no sign-ups. Open the page, frame it, press Enter.</p>
+    <div class="steps">
+      <div class="step reveal"><span class="n">1</span><h3 data-i18n="s1t">Open your page</h3><p data-i18n="s1p">Navigate to the article, doc or thread you want to keep.</p></div>
+      <div class="step reveal"><span class="n">2</span><h3 data-i18n="s2t">Summon the press</h3><p data-i18n-html="s2p">Click the ScrollPress icon or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>. The blue handles appear.</p></div>
+      <div class="step reveal"><span class="n">3</span><h3 data-i18n="s3t">Frame your slice</h3><p data-i18n="s3p">ScrollPress guesses the main column. Drag the handles, nudge with ←/→ (Shift = 10 px), and pick quality, format and scroll speed.</p></div>
+      <div class="step reveal"><span class="n">4</span><h3 data-i18n="s4t">Press Enter</h3><p data-i18n="s4p">ScrollPress scans, stitches and writes the PDF — named after the page and today's date, straight to Downloads. Esc cancels anytime.</p></div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <h2 data-i18n="cmp_h">How it compares</h2>
+    <p class="lead" data-i18n="cmp_p">Three different jobs, three different tools — here's where the press earns its name.</p>
+    <div class="tablewrap reveal">
+      <table>
+        <colgroup><col><col><col><col class="hl"></colgroup>
+        <thead>
+          <tr>
+            <th></th>
+            <th data-i18n="c1">Chrome “Save as PDF”</th>
+            <th data-i18n="c2">Screenshot extensions</th>
+            <th>ScrollPress</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td data-i18n="r1">Keeps the real rendered layout</td><td class="no" data-i18n="r1a">✗ re-flows into print CSS</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr class="me"><td data-i18n="r2">Choose the exact capture width</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓ draggable handles</td></tr>
+          <tr><td data-i18n="r3">Sharper than your screen</td><td class="no">✗</td><td class="no">✗ screen DPI only</td><td class="yes">✓ up to 4×</td></tr>
+          <tr><td data-i18n="r4">Infinite / lazy-loading pages</td><td class="mid">~ partial</td><td class="mid">~ often cut off</td><td class="yes">✓ live height tracking</td></tr>
+          <tr><td data-i18n="r5">Memory flat on huge pages</td><td class="mid">~</td><td class="no">✗</td><td class="yes">✓ streaming PDF writer</td></tr>
+          <tr><td data-i18n="r6">No accounts, no tracking</td><td class="yes">✓</td><td class="mid">~ depends</td><td class="yes">✓ zero network</td></tr>
+          <tr><td data-i18n="r7">Open source</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓ source available</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="band reveal">
+      <span class="ico">🔒</span>
+      <div>
+        <h3 data-i18n="pv_t">Your pages never leave your machine.</h3>
+        <p data-i18n-html="pv_p">ScrollPress collects nothing: no servers, no accounts, no telemetry. Screenshots are processed entirely inside the browser and written to your own Downloads folder. During capture, Chrome shows a <i>“started debugging this browser”</i> banner — that's the DevTools permission used for one thing only: screenshots above screen resolution. Nothing is sent anywhere, and the banner disappears when the scan finishes. Full story: <a href="https://github.com/SilentsDeveloper/ScrollPress/blob/main/PRIVACY.md" target="_blank" rel="noopener">PRIVACY.md</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2 data-i18n="faq_h">Questions, answered</h2>
+    <p class="lead" data-i18n="faq_p">The short versions — the README has the long ones.</p>
+    <details open><summary data-i18n="q1">Why is the output sharper than Chrome's “Save as PDF”?</summary><p data-i18n="q1p">Print-to-PDF re-flows the page into a print layout. ScrollPress photographs the pixels the browser actually rendered — at up to 4× your screen's density.</p></details>
+    <details><summary data-i18n="q2">Can it capture pages that load as I scroll?</summary><p data-i18n="q2p">Yes — page height is re-measured live during the scan. For image-heavy feeds, keep scroll speed on “Slow” or “Very slow”.</p></details>
+    <details><summary data-i18n="q3">Which browsers does it support?</summary><p data-i18n="q3p">Chrome, Edge, Brave and other Chromium browsers, version 116 or newer. Firefox is on the roadmap (the engine currently leans on Chromium-only APIs).</p></details>
+    <details><summary data-i18n="q4">How much does it cost?</summary><p data-i18n="q4p">Nothing — free for personal or business use, on any number of devices, forever. The source is available: free to share and modify, just don't sell it or rebrand it.</p></details>
+  </section>
+
+  <section id="roadmap" style="text-align:center">
+    <h2 data-i18n="rm_h">Where the press goes next</h2>
+    <p class="lead" data-i18n="rm_p">Star the repo to come along — or bring your language: a translation is a single JSON file.</p>
+    <div class="chips">
+      <span class="chip">🛒 Chrome Web Store listing</span>
+      <span class="chip">🦊 Firefox support</span>
+      <span class="chip">🌐 More languages</span>
+      <span class="chip">🖼 PNG / lossless output</span>
+      <span class="chip">📐 Custom page sizes</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="links">
+    <a href="https://github.com/SilentsDeveloper/ScrollPress" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://github.com/SilentsDeveloper/ScrollPress/releases" target="_blank" rel="noopener">Releases</a>
+    <a href="https://github.com/SilentsDeveloper/ScrollPress/blob/main/README.md" target="_blank" rel="noopener">README</a>
+    <a href="https://github.com/SilentsDeveloper/ScrollPress/blob/main/README.fa.md" target="_blank" rel="noopener">README (فارسی)</a>
+    <a href="https://github.com/SilentsDeveloper/ScrollPress/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy</a>
+    <a href="https://github.com/SilentsDeveloper/ScrollPress/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+  </div>
+  <p data-i18n="foot">Built by SILENTS · ScrollPress is free to use — personal or business — but not for sale.</p>
+  <p style="margin-top:6px;opacity:.75" data-i18n="foot2">🖨️ If ScrollPress saved you a scroll, leave a ⭐ — it helps others find the press.</p>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ScrollPress",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Chrome, Edge, Brave (Chromium 116+)",
+  "description": "Capture any web page as a razor-sharp PDF: pick your exact width, scan to the very end. 100% local browser extension.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "SILENTS", "url": "https://github.com/SilentsDeveloper" }
+}
+</script>
+
+<script>
+(function () {
+  var I18N = {
+    en: {
+      nav_gh: "Star on GitHub",
+      eyebrow: "Open source · Chrome · Edge · Brave",
+      h1: "The printing press for <em>scrolling pages</em>.",
+      sub: "Turn any web page into a razor-sharp PDF. Pick the exact width you want, and ScrollPress scans all the way to the very end — at up to 4× your screen's resolution, 100% locally.",
+      dl: "Download v1.0.0-beta", star: "Star the project", howbtn: "See how it works",
+      caption: "The real selection overlay: ScrollPress guessed the article column and glued the handles to it. Drag them — or nudge pixel-by-pixel with ←/→.",
+      why_h: "Why ScrollPress?",
+      why_p: "“Save as PDF” re-flows the page and breaks everything. Screenshot tools stop at screen resolution. ScrollPress photographs the real rendered page instead — and lets you choose the exact slice.",
+      f1t: "Pick your width", f1p: "Drag two handles and capture just the article — no sidebars, no ad columns. The selection glues itself to the page content and survives layout shifts.",
+      f2t: "True high fidelity", f2p: "Capture scale is auto-matched to the page's native image resolution — up to 4×. Photos come out as sharp as the server sent them.",
+      f3t: "To the very end", f3p: "Lazy-loaded and “infinite” pages are re-measured live while scanning, so newly loaded content is never cut off.",
+      f4t: "Seamless stitching", f4p: "Slices are aligned by pixel registration — the same trick phone “scroll-shot” features use — not by trusting scroll positions.",
+      f5t: "One long page, or A4", f5p: "Your choice: a single very tall PDF page for reading later, or A4-ratio slices for printing and archiving.",
+      f6t: "100% local", f6p: "No servers, no accounts, no analytics. Everything happens inside your browser and lands in your Downloads folder.",
+      how_h: "Four steps to a perfect PDF",
+      how_p: "No options maze, no sign-ups. Open the page, frame it, press Enter.",
+      s1t: "Open your page", s1p: "Navigate to the article, doc or thread you want to keep.",
+      s2t: "Summon the press", s2p: "Click the ScrollPress icon or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>. The blue handles appear.",
+      s3t: "Frame your slice", s3p: "ScrollPress guesses the main column. Drag the handles, nudge with ←/→ (Shift = 10 px), and pick quality, format and scroll speed.",
+      s4t: "Press Enter", s4p: "ScrollPress scans, stitches and writes the PDF — named after the page and today's date, straight to Downloads. Esc cancels anytime.",
+      cmp_h: "How it compares",
+      cmp_p: "Three different jobs, three different tools — here's where the press earns its name.",
+      c1: "Chrome “Save as PDF”", c2: "Screenshot extensions",
+      r1: "Keeps the real rendered layout", r1a: "✗ re-flows into print CSS",
+      r2: "Choose the exact capture width", r3: "Sharper than your screen",
+      r4: "Infinite / lazy-loading pages", r5: "Memory flat on huge pages",
+      r6: "No accounts, no tracking", r7: "Open source",
+      pv_t: "Your pages never leave your machine.",
+      pv_p: "ScrollPress collects nothing: no servers, no accounts, no telemetry. Screenshots are processed entirely inside the browser and written to your own Downloads folder. During capture, Chrome shows a <i>“started debugging this browser”</i> banner — that's the DevTools permission used for one thing only: screenshots above screen resolution. Nothing is sent anywhere, and the banner disappears when the scan finishes. Full story: <a href=\"https://github.com/SilentsDeveloper/ScrollPress/blob/main/PRIVACY.md\" target=\"_blank\" rel=\"noopener\">PRIVACY.md</a>.",
+      faq_h: "Questions, answered",
+      faq_p: "The short versions — the README has the long ones.",
+      q1: "Why is the output sharper than Chrome's “Save as PDF”?",
+      q1p: "Print-to-PDF re-flows the page into a print layout. ScrollPress photographs the pixels the browser actually rendered — at up to 4× your screen's density.",
+      q2: "Can it capture pages that load as I scroll?",
+      q2p: "Yes — page height is re-measured live during the scan. For image-heavy feeds, keep scroll speed on “Slow” or “Very slow”.",
+      q3: "Which browsers does it support?",
+      q3p: "Chrome, Edge, Brave and other Chromium browsers, version 116 or newer. Firefox is on the roadmap (the engine currently leans on Chromium-only APIs).",
+      q4: "How much does it cost?",
+      q4p: "Nothing — free for personal or business use, on any number of devices, forever. The source is available: free to share and modify, just don't sell it or rebrand it.",
+      rm_h: "Where the press goes next",
+      rm_p: "Star the repo to come along — or bring your language: a translation is a single JSON file.",
+      foot: "Built by SILENTS · ScrollPress is free to use — personal or business — but not for sale.",
+      foot2: "🖨️ If ScrollPress saved you a scroll, leave a ⭐ — it helps others find the press."
+    },
+    fa: {
+      nav_gh: "ستاره در گیت‌هاب",
+      eyebrow: "متن‌باز · Chrome · Edge · Brave",
+      h1: "چاپخانهٔ <em>صفحات اسکرولی</em>.",
+      sub: "هر صفحهٔ وب را به یک PDF با کیفیت فوق‌العاده تبدیل کنید: عرض دلخواه را انتخاب کنید و اسکرول‌پرس تا خودِ انتها همهٔ صفحه را اسکن می‌کند — با تا ۴ برابر رزولوشن نمایشگر، کاملاً محلی.",
+      dl: "دانلود نسخهٔ ۱.۰.۰ بتا", star: "ستاره بده", howbtn: "دیدن روش کار",
+      caption: "رابط واقعی انتخاب محدوده: اسکرول‌پرس ستون مقاله را حدس زده و دستگیره‌ها را به آن چسبانده. آن‌ها را بکشید — یا با ←/→ پیکسل‌به‌پیکسل جابه‌جا کنید.",
+      why_h: "چرا اسکرول‌پرس؟",
+      why_p: "«ذخیره به PDF» صفحه را بازچینش می‌کند و همه‌چیز را می‌شکند. ابزارهای اسکرین‌شات هم به رزولوشن صفحه‌نمایش محدودند. اسکرول‌پرس به‌جای این‌ها از صفحهٔ واقعیِ رندرشده عکس می‌گیرد — و انتخابِ دقیقِ محدوده را به شما می‌سپارد.",
+      f1t: "انتخاب عرض", f1p: "دو دستگیره را بکشید و فقط متن اصلی را بگیرید؛ بدون سایدبار و ستون تبلیغات. انتخاب به محتوای صفحه می‌چسبد و با جابه‌جایی چیدمان از دست نمی‌رود.",
+      f2t: "کیفیت واقعی", f2p: "مقیاس اسکن خودکار با رزولوشن بومی تصاویر صفحه تنظیم می‌شود — تا ۴×. عکس‌ها همان‌قدر شارپ درمی‌آیند که سرور فرستاده است.",
+      f3t: "تا خودِ انتها", f3p: "صفحات با بارگذاری تنبل و «بی‌نهایت» حین اسکن دوباره اندازه‌گیری می‌شوند و محتوای جدید هرگز نصفه نمی‌ماند.",
+      f4t: "دوخت بدون درز", f4p: "برش‌ها با ثبت پیکسلی روی هم تراز می‌شوند — همان ترفند «اسکرین‌شات اسکرولی» گوشی‌ها — نه با اتکا به موقعیت اسکرول.",
+      f5t: "یک صفحهٔ بلند، یا A4", f5p: "به انتخاب شما: یک صفحهٔ PDF خیلی بلند برای مطالعه، یا برش‌های A4 برای چاپ و آرشیو.",
+      f6t: "کاملاً محلی", f6p: "بدون سرور، بدون حساب کاربری، بدون آنالیتیکس. همه‌چیز داخل مرورگر خودتان انجام و در پوشهٔ دانلودها ذخیره می‌شود.",
+      how_h: "چهار قدم تا PDF بی‌نقص",
+      how_p: "بدون درختچهٔ تنظیمات، بدون ثبت‌نام. صفحه را باز کنید، کادر بکشید، Enter بزنید.",
+      s1t: "صفحه را باز کنید", s1p: "به مقاله، مستند یا تردی که می‌خواهید نگه دارید بروید.",
+      s2t: "چاپخانه را احضار کنید", s2p: "روی آیکون اسکرول‌پرس کلیک کنید یا <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> را بزنید. دستگیره‌های آبی ظاهر می‌شوند.",
+      s3t: "محدوده را کادر بکشید", s3p: "اسکرول‌پرس ستون اصلی را حدس می‌زند. دستگیره‌ها را بکشید، با ←/→ ریز کنید (Shift = ۱۰ پیکسل) و کیفیت، فرمت و سرعت را انتخاب کنید.",
+      s4t: "Enter بزنید", s4p: "اسکرول‌پرس اسکن، دوخت و نوشتن PDF را انجام می‌دهد — با نام صفحه و تاریخ امروز، مستقیم در دانلودها. Esc در هر لحظه لغو می‌کند.",
+      cmp_h: "مقایسه",
+      cmp_p: "سه کارِ متفاوت، سه ابزارِ متفاوت — این‌جاست که چاپخانه نامش را ثابت می‌کند.",
+      c1: "«Save as PDF» کروم", c2: "اکستنشن‌های اسکرین‌شات",
+      r1: "چیدمان واقعیِ رندرشده را حفظ می‌کند", r1a: "✗ بازچینش با CSS چاپی",
+      r2: "انتخاب دقیق عرض اسکن", r3: "شارپ‌تر از صفحه‌نمایش",
+      r4: "صفحات بی‌نهایت / تنبل", r5: "حافظهٔ ثابت در صفحات عظیم",
+      r6: "بدون حساب، بدون ردیابی", r7: "متن‌باز",
+      pv_t: "صفحات شما هرگز از دستگاه شما بیرون نمی‌روند.",
+      pv_p: "اسکرول‌پرس هیچ چیزی جمع نمی‌کند: بدون سرور، بدون حساب، بدون تلمتری. اسکرین‌شات‌ها کامل داخل مرورگر پردازش و در پوشهٔ دانلود خودتان ذخیره می‌شوند. حین اسکن، کروم نوار «started debugging this browser» را نشان می‌دهد — این همان پرمیشن DevTools است که فقط برای یک چیز به کار می‌رود: اسکرین‌شات با رزولوشن بالاتر از صفحه. هیچ چیزی به هیچ‌جا فرستاده نمی‌شود و نوار با پایان اسکن ناپدید می‌شود. متن کامل: <a href=\"https://github.com/SilentsDeveloper/ScrollPress/blob/main/PRIVACY.md\" target=\"_blank\" rel=\"noopener\">PRIVACY.md</a>.",
+      faq_h: "سوالات، پاسخ‌دار",
+      faq_p: "خلاصه‌ها این‌جا هستند — نسخهٔ کامل در README.",
+      q1: "چرا خروجی از «Save as PDF» کروم شارپ‌تر است؟",
+      q1p: "Print-to-PDF صفحه را در چیدمان چاپی بازچینش می‌کند. اسکرول‌پرس از پیکسل‌های واقعاً رندرشده عکس می‌گیرد — با تا ۴ برابر تراکم صفحه‌نمایش.",
+      q2: "صفحه‌ای که با اسکرول لود می‌شود را می‌گیرد؟",
+      q2p: "بله — ارتفاع صفحه حین اسکن دوباره اندازه‌گیری می‌شود. برای فیدهای پرتصویر، سرعت «آهسته» یا «خیلی آهسته» را بگذارید.",
+      q3: "کدام مرورگرها را پشتیبانی می‌کند؟",
+      q3p: "کروم، اِج، بریو و بقیهٔ مرورگرهای کرومیومی، نسخهٔ ۱۱۶ به بالا. فایرفاکس در نقشهٔ راه است (موتور فعلاً به APIهای مخصوص کرومیوم تکیه دارد).",
+      q4: "قیمتش چقدر است؟",
+      q4p: "هیچ — رایگان برای استفادهٔ شخصی یا تجاری، روی هر تعداد دستگاه، برای همیشه. سورس در دسترس است: آزاد برای به اشتراک‌گذاری و تغییر؛ فقط فروش و تغییر برند ممنوع است.",
+      rm_h: "قدم بعدی چاپخانه",
+      rm_p: "برای همراه شدن به ریپو ستاره بدهید — یا زبان خودتان را بیاورید: یک ترجمه فقط یک فایل JSON است.",
+      foot: "ساختهٔ SILENTS · اسکرول‌پرس رایگان است برای استفادهٔ شخصی یا تجاری — اما نه برای فروش.",
+      foot2: "🖨️ اگر اسکرول‌پرس یک اسکرول به شما هدیه داد، یک ⭐ بگذارید — کمک می‌کند بقیه چاپخانه را پیدا کنند."
+    }
+  };
+
+  var html = document.documentElement;
+  var btn = document.getElementById("langBtn");
+  var heroShot = document.getElementById("heroShot");
+  var shotUrl = document.getElementById("shotUrl");
+
+  function apply(lang) {
+    var dict = I18N[lang];
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var v = dict[el.getAttribute("data-i18n")];
+      if (v != null) el.textContent = v;
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+      var v = dict[el.getAttribute("data-i18n-html")];
+      if (v != null) el.innerHTML = v;
+    });
+    html.lang = lang;
+    html.dir = lang === "fa" ? "rtl" : "ltr";
+    document.title = lang === "fa"
+      ? "اسکرول‌پرس — چاپخانهٔ صفحات اسکرولی"
+      : "ScrollPress — The printing press for scrolling pages";
+    btn.textContent = lang === "fa" ? "English" : "فارسی";
+    if (heroShot) heroShot.src = "assets/demo/selection-" + lang + ".jpg";
+    if (shotUrl) shotUrl.textContent = lang === "fa"
+      ? "longform.review/craft/infinite-interfaces" : "longform.review/craft/infinite-interfaces";
+    try { localStorage.setItem("sp-lang", lang); } catch (e) {}
+  }
+
+  var saved = null;
+  try { saved = localStorage.getItem("sp-lang"); } catch (e) {}
+  var initial = saved || ((navigator.language || "en").toLowerCase().indexOf("fa") === 0 ? "fa" : "en");
+  apply(initial);
+
+  btn.addEventListener("click", function () {
+    apply(html.lang === "fa" ? "en" : "fa");
+  });
+
+  // thematic scroll progress bar
+  var bar = document.getElementById("progress");
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  }
+  document.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // section reveals
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("on"); });
+  }
+})();
+</script>
+</body>
+</html>
