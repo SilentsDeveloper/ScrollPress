@@ -4,6 +4,17 @@ All notable changes to ScrollPress are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses semantic versioning.
 
+## [Unreleased]
+
+### Added
+
+- CI workflow (`.github/workflows/package.yml`): validates the code, manifest and locale parity; regenerates every brand asset (icons, banner, social preview) and the README demo screenshots from source; and publishes a ready-to-load `scrollpress-*.zip` to the rolling `v1.0.0-beta` pre-release on every push to `main`
+- Project landing page (`docs/index.html`) — bilingual (EN/FA), ready for GitHub Pages
+
+### Fixed
+
+- README banner, demo screenshots and extension icons are now built and committed by CI, so the repository front page renders correctly — and a fresh clone loads as an unpacked extension as-is
+
 ## [1.0.0-beta] — 2026-12-21
 
 First public beta.
