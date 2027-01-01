@@ -155,6 +155,8 @@ GoFullPage is a great screenshot tool. ScrollPress adds width selection (capture
 
 Bug reports, translation files and pull requests are very welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Adding a new language is a single JSON file.
 
+We're also looking for translations 🌍 and researching Firefox support 🦊.
+
 ## 📄 License
 
 ScrollPress is **free to use — personal or business — but not for sale**, and it must keep its attribution. The full terms live in [LICENSE](LICENSE). In short:
